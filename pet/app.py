@@ -7,6 +7,7 @@ from dataclasses import replace
 
 from . import brain, emotions, motion, screen, speech, toys, winapi
 from .controls import Controls
+from .paths import NAME
 
 STEP_SECONDS = 0.17
 BUBBLE_SECONDS = 2.5
@@ -17,7 +18,7 @@ class Pet:
     def __init__(self, pack, state):
         self.pack, self.state, self.rng = pack, state, random.Random()
         self.root = tk.Toplevel(pack.root)
-        self.root.title("Desktop Pet")
+        self.root.title(NAME)
         screen.make_transparent(self.root)
         left, top, right, _ = winapi.work_area(0, 0)
         spread = (right - left) * 0.35 if pack.pets else 0

@@ -1,4 +1,4 @@
-# Desktop Pet
+# Clawd-Pet
 
 A little pixel friend that lives on top of your Windows desktop, with 50 animated emotions.
 
@@ -6,7 +6,7 @@ A little pixel friend that lives on top of your Windows desktop, with 50 animate
 
 ## Install
 
-Download the latest `DesktopPet-Setup` file from the Releases page and run it.
+Download the latest `Clawd-Pet-Setup` file from the Releases page and run it.
 The installer is not code-signed, so Windows SmartScreen may warn you: **More info > Run anyway**.
 
 ## Play

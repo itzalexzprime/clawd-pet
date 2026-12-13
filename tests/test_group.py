@@ -32,5 +32,17 @@ class SavedCountTests(unittest.TestCase):
             self.assertEqual(store.load(path)["count"], 1)
 
 
+
+
+class RenameTests(unittest.TestCase):
+    def test_settings_saved_under_the_old_name_are_kept(self):
+        with tempfile.TemporaryDirectory() as folder:
+            old, new = Path(folder) / "old.json", Path(folder) / "new.json"
+            store.save({"count": 5}, old)
+            self.assertEqual(store.load(new, old)["count"], 5)
+            store.save({"count": 2}, new)
+            self.assertEqual(store.load(new, old)["count"], 2)
+
+
 if __name__ == "__main__":
     unittest.main()

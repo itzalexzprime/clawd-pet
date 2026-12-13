@@ -3,9 +3,12 @@ import os
 import sys
 from pathlib import Path
 
+NAME = "Clawd-Pet"
+OLD_NAME = "DesktopPet"
 
-def data_dir():
+
+def data_dir(name=NAME):
     """The project folder when run from source, AppData when installed."""
     if getattr(sys, "frozen", False):
-        return Path(os.environ.get("APPDATA", Path.home())) / "DesktopPet"
+        return Path(os.environ.get("APPDATA", Path.home())) / name
     return Path(__file__).resolve().parent.parent

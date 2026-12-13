@@ -14,7 +14,7 @@ APP_CHECK_SECONDS = 5.0
 
 class Pack:
     def __init__(self):
-        saved = store.load()
+        saved = store.load(old_path=store.OLD_PATH)
         self.root = tk.Tk()
         self.root.withdraw()                     # each pet has its own window
         self.art, self.cache, self.pets = art.load(), {}, []
