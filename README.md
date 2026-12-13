@@ -6,7 +6,7 @@ A little pixel friend that lives on top of your Windows desktop, with 50 animate
 
 ## Install
 
-Download `DesktopPet-Setup-1.0.0.exe` from the Releases page and run it.
+Download the latest `DesktopPet-Setup` file from the Releases page and run it.
 The installer is not code-signed, so Windows SmartScreen may warn you: **More info > Run anyway**.
 
 ## Play

@@ -9,7 +9,6 @@ from . import brain, emotions, motion, screen, speech, toys, winapi
 from .controls import Controls
 
 STEP_SECONDS = 0.17
-BUBBLE_SPACE = 44
 BUBBLE_SECONDS = 2.5
 HOPS = ("surprised", "excited")
 
@@ -28,7 +27,7 @@ class Pet:
         self.bubble, self.bubble_until, self.seen_mode = "", 0.0, None
         self.greeted = 0.0
         self.canvas = screen.surface(self.root, 1, 1)
-        self.sprite = self.canvas.create_image(0, BUBBLE_SPACE, anchor="nw")
+        self.sprite = self.canvas.create_image(0, 0, anchor="nw")
         self.fit()
         self.controls = Controls(self)
         self.last = time.monotonic()
@@ -41,8 +40,11 @@ class Pet:
     # ----- requests from the mouse and menu -----
     def fit(self):
         width, height = screen.pixel_size(emotions.SIZE, self.scale)
-        self.size = (width, height + BUBBLE_SPACE)
+        bubble_width, self.headroom = speech.measure(self.root)
+        # Wide enough that a bubble can slide sideways away from a screen edge.
+        self.size = (max(width, 2 * bubble_width), height + self.headroom)
         self.canvas.configure(width=self.size[0], height=self.size[1])
+        self.canvas.coords(self.sprite, (self.size[0] - width) // 2, self.headroom)
 
     def say(self, text, seconds=BUBBLE_SECONDS):
         self.bubble, self.bubble_until = text, time.monotonic() + seconds
@@ -86,7 +88,7 @@ class Pet:
 
     def report(self):
         s = self.state
-        self.say(f"food {s.fullness:.0f}  energy {s.energy:.0f}  joy {s.happiness:.0f}", 5)
+        self.say(speech.REPORT.format(s.fullness, s.energy, s.happiness), 5)
 
     def destroy(self):
         if self.toy:
@@ -172,11 +174,13 @@ class Pet:
 
     def _draw(self, now):
         self.canvas.itemconfigure(self.sprite, image=self._picture(now))
-        self.canvas.delete("bubble")
-        if now < self.bubble_until:
-            speech.draw_bubble(self.canvas, self.size[0] / 2, BUBBLE_SPACE + 4, self.bubble)
         x = int(self.body.x - self.size[0] / 2)
         y = int(self.body.y - self.size[1])
+        self.canvas.delete("bubble")
+        if now < self.bubble_until:
+            left, _, right, _ = winapi.work_area(self.body.x, self.body.y - 10)
+            speech.draw_bubble(self.canvas, self.size[0] / 2, self.headroom + 4, self.bubble,
+                               left - x, right - x)
         self.root.geometry(f"{self.size[0]}x{self.size[1]}+{x}+{y}")
 
     def frame(self, now):

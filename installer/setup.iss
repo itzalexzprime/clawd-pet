@@ -1,6 +1,6 @@
 ; Build with build.ps1, which creates dist\DesktopPet first.
 #define AppName "Desktop Pet"
-#define AppVersion "1.0.0"
+#define AppVersion "1.0.1"
 #define AppExe "DesktopPet.exe"
 #ifndef SourceDir
   #define SourceDir "..\dist\DesktopPet"
