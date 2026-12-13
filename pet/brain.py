@@ -6,6 +6,7 @@ PANIC_AFTER = 6.0
 HARD_LANDING = 2300
 HARD_THROW = 1700
 SHORTEST_NAP = 30
+CODING_WEIGHT = 70            # how keen on code while a coding app is open
 POKE_WINDOW = 3.0
 
 GRIPPED = ("held", "scared", "panic")
@@ -53,7 +54,7 @@ def speed(mode):
     return WALK_SPEED.get(mode, 0)
 
 
-def _choose(state, rng):
+def _choose(state, rng, coding):
     if state.fullness < 25 and state.mode != "hungry" and rng.random() < 0.5:
         return "hungry"
     if state.happiness < 25:
@@ -66,12 +67,14 @@ def _choose(state, rng):
         "mischief": 2, "relaxed": 3, "cold": 1, "hot": 1, "party": 2, "sing": 3,
         "read": 4, "game": 4, "idea": 2, "rage": 1,
     }
+    if coding:
+        options["code"] = CODING_WEIGHT
     if state.mode in options and state.mode != "walk":
         options.pop(state.mode)
     return rng.choices(tuple(options), tuple(options.values()))[0]
 
 
-def tick(state, dt, rng):
+def tick(state, dt, rng, coding=False):
     asleep = state.mode == "sleep"
     state = replace(
         state,
@@ -94,7 +97,7 @@ def tick(state, dt, rng):
     if state.t >= DURATION[state.mode]:
         if state.mode == "sleepy":
             return _enter(state, "sleep")
-        return _enter(state, _choose(state, rng))
+        return _enter(state, _choose(state, rng, coding))
     return state
 
 

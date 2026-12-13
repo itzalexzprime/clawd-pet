@@ -146,7 +146,7 @@ class Pet:
             self.facing = 1 if gap > 0 else -1
 
     def _think(self, dt, bounds):
-        self.state = brain.tick(self.state, dt, self.rng)
+        self.state = brain.tick(self.state, dt, self.rng, self.pack.coding)
         airborne = not motion.grounded(self.body, bounds)
         if not self.controls.dragging and airborne:
             self.body, impact = motion.step(self.body, dt, bounds)

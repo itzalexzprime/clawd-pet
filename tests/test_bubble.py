@@ -16,7 +16,7 @@ class BubbleFitsTests(unittest.TestCase):
         cls.root = tk.Tk()
         cls.root.withdraw()
         cls.pack = SimpleNamespace(root=cls.root, art=art.load(), cache={}, pets=[],
-                                   scale=3, menu_open=False,
+                                   scale=3, menu_open=False, coding=False,
                                    add=None, remove=None, resize=None, quit=None)
 
     @classmethod

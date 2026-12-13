@@ -21,6 +21,12 @@ The installer is not code-signed, so Windows SmartScreen may warn you: **More in
 | Right-click | food, coffee, ball, chase, coding, every emotion, size |
 | Right-click > New friend | another pet (up to 30); they greet each other |
 
+## Coding buddies
+
+While the Claude desktop app, the ChatGPT app or a terminal window is open, the pets pull out
+their laptops much more often. They only check program names and window types, never what is
+in them, and nothing is sent anywhere.
+
 ## Develop
 
 Needs Python 3.11+ and Pillow. Run `main.pyw`.

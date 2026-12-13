@@ -2,13 +2,14 @@
 import time
 import tkinter as tk
 
-from . import art, brain, social, store
+from . import art, brain, social, store, workapps
 from .app import Pet
 
 FRAME_MS = 30
 TOPMOST_SECONDS = 2.0
 GREET_PAUSE = 25.0
 MAX_PETS = 30
+APP_CHECK_SECONDS = 5.0
 
 
 class Pack:
@@ -19,6 +20,7 @@ class Pack:
         self.art, self.cache, self.pets = art.load(), {}, []
         self.scale, self.menu_open = saved["scale"], False
         self.last_topmost = time.monotonic()
+        self.coding, self.last_app_check = False, 0.0
         first = brain.State(fullness=saved["fullness"], energy=saved["energy"],
                             happiness=saved["happiness"])
         self.add(first)
@@ -66,6 +68,8 @@ class Pack:
 
     def frame(self):
         now = time.monotonic()
+        if now - self.last_app_check > APP_CHECK_SECONDS:
+            self.last_app_check, self.coding = now, workapps.coding_app_open()
         for pet in list(self.pets):
             pet.frame(now)
         self._greet(now)
